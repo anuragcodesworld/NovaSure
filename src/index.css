@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-secondary: #06b6d4;
+  --color-bg-light: #f8fafc;
+  --color-bg-dark: #0f172a;
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #1e293b;
+  --color-text-light: #0f172a;
+  --color-text-dark: #f8fafc;
+  --color-muted-light: #64748b;
+  --color-muted-dark: #94a3b8;
+  --color-border-light: rgba(15, 23, 42, 0.1);
+  --color-border-dark: rgba(255, 255, 255, 0.1);
+
+  /* Surface translucency presets for both themes */
+  --surface-strong-light: rgba(255, 255, 255, 0.95);
+  --surface-medium-light: rgba(255, 255, 255, 0.9);
+  --surface-weak-light: rgba(255, 255, 255, 0.7);
+
+  --surface-strong-dark: rgba(15, 23, 42, 0.95);
+  --surface-medium-dark: rgba(30, 41, 59, 0.7);
+  --surface-weak-dark: rgba(15, 23, 42, 0.4);
+
+  /* Consolidated tokens — default to light theme */
+  --color-border: var(--color-border-light);
+  --color-text: var(--color-text-light);
+  --color-bg: var(--color-bg-light);
+  --color-surface: var(--color-surface-light);
+  --color-muted: var(--color-muted-light);
+  --surface-strong: var(--surface-strong-light);
+  --surface-medium: var(--surface-medium-light);
+  --surface-weak: var(--surface-weak-light);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 20px rgba(79, 70, 229, 0.12);
+  --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-bg);
+  background-image: radial-gradient(circle at top right, rgba(79, 70, 229, 0.06), transparent 400px),
+    radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.06), transparent 400px);
+  background-attachment: fixed;
+  transition: var(--transition-base);
+}
+
+a {
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+a:hover {
+  color: var(--color-secondary);
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+button {
+  border-radius: 8px;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--color-surface-light);
+  color: var(--color-text-light);
+  border: 1px solid var(--color-border-light);
+  cursor: pointer;
+  transition: var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+button:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 2px auto var(--color-primary);
+  outline-offset: 2px;
+}
